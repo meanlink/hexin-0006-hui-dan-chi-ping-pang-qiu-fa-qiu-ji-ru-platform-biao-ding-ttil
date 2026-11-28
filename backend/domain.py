@@ -2,9 +2,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
-from bounce import workshop
-from bounce.forms import Handover, Landing, Suggestion
-from bounce.seed import seed
+from bounce import sessions, workshop
+from bounce.forms import Confirmation, Handover, Landing, SessionStart, Suggestion, ThrowIn
 from bounce.storage import code_with, fetch_zone, profile_detail
 from infra.auth import access
 from infra.db import tx
@@ -82,3 +81,33 @@ def hand(code: str, form: Handover, _user: Operator):
 def retire(code: str, _user: Supervisor):
     with tx() as db:
         return workshop.retire(db, code)
+
+
+@router.get('/profiles/{code}/sessions')
+def sessions_of_profile(code: str, _user: Reader):
+    with tx() as db:
+        return sessions.list_sessions(db, code)
+
+
+@router.post('/profiles/{code}/sessions', status_code=201)
+def start_session(code: str, form: SessionStart, user: Operator):
+    with tx() as db:
+        return sessions.start_session(db, code, form.label, user['email'])
+
+
+@router.get('/sessions/{code}')
+def view_session(code: str, _user: Reader):
+    with tx() as db:
+        return sessions.session_detail(db, code)
+
+
+@router.post('/sessions/{code}/balls', status_code=201)
+def record_throw(code: str, form: ThrowIn, user: Operator):
+    with tx() as db:
+        return sessions.record_ball(db, code, form, user['email'])
+
+
+@router.post('/sessions/{code}/confirm')
+def confirm(code: str, form: Confirmation, user: Operator):
+    with tx() as db:
+        return sessions.confirm_balls(db, code, form.balls, user['email'])

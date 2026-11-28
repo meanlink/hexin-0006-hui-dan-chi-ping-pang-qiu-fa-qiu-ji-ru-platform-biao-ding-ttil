@@ -79,6 +79,19 @@
 .coach-ticket form { display: grid; align-items: end; grid-template-columns: minmax(0,1fr) auto; gap: .65rem; }
 .repeats { display: flex; flex-wrap: wrap; gap: .45rem .85rem; padding-left: 1.2rem; list-style: decimal; }
 .repeats li { margin-right: .75rem; }
+.session-area { margin-top: 1rem; }
+.session-start { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-block: .6rem; }
+.session-start label { flex: 1 1 14rem; }
+.alarm-banner { border: 1px solid var(--error); background: oklch(93% .048 32); color: var(--error); padding: .55rem .8rem; margin-block: .7rem; font-weight: 600; }
+.alarm-banner p { margin: .15rem 0; }
+.segment-list, .confirmation-list { list-style: none; padding: 0; margin: .3rem 0 .9rem; display: grid; gap: .35rem; }
+.segment, .confirmation-list li { display: grid; gap: .1rem .8rem; grid-template-columns: auto 1fr; align-items: baseline; border-left: 3px solid var(--line); padding: .3rem .6rem; background: var(--paper); }
+.segment span, .confirmation-list span { color: var(--muted); font-size: .84rem; }
+.segment-alarm { border-left-color: var(--error); }
+.throw-form { display: grid; gap: .5rem; margin-block: .8rem; }
+.button-row { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+.button-row button { justify-self: start; }
+.tag.ok { color: oklch(37% .095 139); border-color: currentColor; }
 @media(max-width: 767px) {
   .page { width: calc(100% - 1.5rem); }
   .court-layout, .dial-layout, .coach-layout { grid-template-columns: minmax(0,1fr); }

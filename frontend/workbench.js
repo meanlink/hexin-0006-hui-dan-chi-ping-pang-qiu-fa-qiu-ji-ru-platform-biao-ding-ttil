@@ -23,3 +23,11 @@ export const recordBall = (code, inputs) => post(profilePath(code) + "/trials", 
 export const lockPreset = code => post(profilePath(code) + "/lock", {});
 export const handPreset = (code, coach) => post(profilePath(code) + "/handover", {coach});
 export const retirePreset = code => post(profilePath(code) + "/retire", {});
+
+export const loadSessions = code => api(profilePath(code) + "/sessions");
+export const startSession = (code, label) => post(profilePath(code) + "/sessions", {label});
+export const recordThrow = (session, ball_no, observed_x, observed_y) =>
+  post("/sessions/" + encodeURIComponent(session) + "/balls", {ball_no, observed_x, observed_y});
+export const confirmBalls = (session, balls) =>
+  post("/sessions/" + encodeURIComponent(session) + "/confirm", {balls});
+

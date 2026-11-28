@@ -30,7 +30,7 @@ def migrate():
 
 
 def seed_demo():
-    from domain import seed
+    from bounce.seed import seed
     with tx() as db:
         for role in Role:
             email = f"{role.value}@demo.test"
